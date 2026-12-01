@@ -13,7 +13,9 @@ function MenuManager({ vendorId }) {
   async function handleAdd(e) {
     e.preventDefault()
     const price = Number(values.price)
-    if (!values.name.trim() || !(price > 0)) return setError('Name and a price above 0 are required.')
+    if (!values.name.trim() || !(price > 0) || !values.category.trim()) {
+      return setError('Name, category and a price above 0 are required.')
+    }
     setError('')
     try {
       await addMenuItem(vendorId, { ...values, name: values.name.trim(), price })
@@ -26,7 +28,7 @@ function MenuManager({ vendorId }) {
       <ul className="card cart-list">
         {menu.map((item) => (
           <li key={item.id} className="cart-line">
-            <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
+            <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)} · {item.category || 'no category'}</p>
             <label><input type="checkbox" checked={item.available}
               onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} /> Available</label>
             <button type="button" className="link danger"

@@ -7,6 +7,10 @@
 - Week 1 : 
 - Week 2 : 
 - Week 3 : This week I got to know how to add Checkout Page and also how to handle it. In my opinion, Checkout page is quite hard to implement because it has to much features like + and -. Then, we also make temporary dataset inside JSON. Before this, we used js as temp database. I know that JSON file have strictly format like double quotation.
+- Week 4 : This week I learned custom hooks and Context. I moved the cart out of App into CartProvider and useCart, so any page can read the cart without prop drilling. I also added pages and routes with React Router, and my personal feature is the category filter kept in the URL (?cat=).
+- Week 5 : I connected CampusEats to my own Firebase project and added real accounts: register, log in, Google sign-in and log out. AuthProvider listens with onAuthStateChanged, and ProtectedRoute sends a guest to /login and back to the page they wanted. My Week 5 step saves each user's preferred category under ce-category-<uid>.
+- Week 6 : I moved the data into Cloud Firestore. Each vendor is a document in vendors, and the menu is a subcollection under it. Orders are one top-level collection, written in a batch with one order per vendor, and every page reads live with onSnapshot so a change in the console shows up without a refresh.
+- Week 7 : I added a role field to users/{uid} and a RoleRoute, so students, vendors and admins see different pages. A student can apply as a vendor and the admin approves it, the vendor gets a dashboard with live orders and a menu manager, and every rule for users, vendors, menu and orders is in firestore.rules.
 
 ## Weekly Task
 
@@ -44,4 +48,28 @@ Week 4 :
 - B4. Your personal feature: Week 4 step [/]
 - B5. AI log, commit, push and tag [/]
 
+Week 5 :
+- B1. Connect CampusEats to your Firebase project [/]
+- B2. AuthProvider and useAuth [/]
+- B3. Friendly errors, login and register pages [/]
+- B4. Protect the cart and orders, update the Header [/]
+- B5. Your personal feature: Week 5 step [/]
+- B6. AI log, commit, push and tag [/]
 
+Week 6 :
+- B1. Connect Firestore [/]
+- B2. Services layer and seeding your data [/]
+- B3. Read live with onSnapshot [/]
+- B4. Place orders and track them live [/]
+- B5. Change or cancel an order [/]
+- B6. Your personal feature: Week 6 step [/]
+- B7. AI log, commit, push and tag [/]
+
+Week 7 :
+- B1. Profiles and roles [/]
+- B2. Apply as a vendor; the admin approves [/]
+- B3. Vendor dashboard [/]
+- B4. Menu photos (optional - used a photoUrl string, no Cloud Storage on Spark) [/]
+- B5. Security rules [/]
+- B6. Your personal feature: Week 7 step [/]
+- B7. AI log, commit, push and tag [/]

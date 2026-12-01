@@ -42,3 +42,20 @@
 ### Why:- It is because everything make sense according to the flow of coding
 ### One thing the AI got wrong and how I fixed it:- None
 
+## Week 6-
+### Tool(s):- DeepSeek V4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to walk me through the Firestore steps (services layer, onSnapshot, orders in a batch, live status) and to check my code step by step while I typed and tested each part.
+### What I kept:- The lab sheet structure: a services layer with subscribe functions, the useVendors and useVendor hooks, placeOrders with writeBatch, subscribeToMyOrders, OrderStatus, and the seed page.
+### What I changed:- I kept my own sortOrder sorting and my category filter, and I moved the menu filter into the Firestore query with where(category == cat) instead of filtering in JavaScript.
+### What I rejected:- I skipped the menu photo upload from B4 because the Spark plan has no Cloud Storage; I stored a photoUrl string in the item document in Week 7 instead.
+### Why:- Because the free plan is enough for this app and the data is what the feature needs, not the upload.
+### One thing the AI got wrong and how I fixed it:- It wrote doc(db, vendors, id, menu, itemId, item), which threw n.indexOf is not a function. The item must be the second argument of batch.set(), not part of the document path.
+
+## Week 7-
+### Tool(s):- DeepSeek V4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to write the Week 7 steps from the lab sheet (profiles and roles, vendor apply and approve, vendor dashboard, security rules), and I checked every step in the app and in the Firebase console.
+### What I kept:- The lab sheet structure: users/{uid} with a role field, AuthProvider with profile and role plus two listeners, RoleRoute, the service functions, the batch approve, and the B5 rules.
+### What I changed:- I skipped the B4 Cloud Storage upload because the Spark plan has no Storage, so photos are a URL saved in Firestore. I kept my Week 6 sortOrder sort and my category filter.
+### What I rejected:- I did not keep roles in localStorage and I did not hide pages with CSS only. The protection stays in firestore.rules.
+### Why:- Because hiding a button is not security. The Rules Playground shows a student update is denied even when it is called from the browser console.
+### One thing the AI got wrong and how I fixed it:- It made the category field optional, so an item could be saved without one. I made category required in the dashboard form because my feature filters the menu by category.

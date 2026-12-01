@@ -38,7 +38,7 @@ function VendorPage() {
     }
 
     const categories = ['All', ...(vendor.categories ?? [])]
-    const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
+    const items = menu.map((item) => ({ ...item, vendorName: vendor.name, vendorOwnerUid: vendor.ownerUid ?? null }))
 
 
     return (

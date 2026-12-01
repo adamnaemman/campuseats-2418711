@@ -46,6 +46,9 @@ function MenuManager({ vendorId }) {
         <input id="m-price" name="price" type="number" step="0.01" value={values.price} onChange={handleChange} />
         <label htmlFor="m-cat">Category</label>
         <input id="m-cat" name="category" value={values.category} onChange={handleChange} />
+        <label htmlFor="m-photo">Photo URL (optional)</label>
+        <input id="m-photo" name="photoUrl" value={values.photoUrl} onChange={handleChange}
+          placeholder="https://..." />
         {error && <p className="field-error" role="alert">{error}</p>}
         <button type="submit" className="btn btn-small">Add item</button>
       </form>

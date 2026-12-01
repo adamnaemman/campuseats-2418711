@@ -293,3 +293,6 @@ a.card:hover { border-color: var(--green-light); }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 
+/* B4: menu photos come from a URL stored in Firestore, not an upload */
+img.thumb { object-fit: cover; border-radius: var(--radius); }
+

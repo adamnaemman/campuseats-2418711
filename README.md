@@ -1,3 +1,5 @@
+**Live URL:** https://campuseats-2418711.web.app
+
 ## Vendors
  - Vendor 1 - My restaurant : Kek Tapak Kuda
  - Vendor 2 - 2411925 Muhammad Adam Iskandar
@@ -11,6 +13,7 @@
 - Week 5 : I connected CampusEats to my own Firebase project and added real accounts: register, log in, Google sign-in and log out. AuthProvider listens with onAuthStateChanged, and ProtectedRoute sends a guest to /login and back to the page they wanted. My Week 5 step saves each user's preferred category under ce-category-<uid>.
 - Week 6 : I moved the data into Cloud Firestore. Each vendor is a document in vendors, and the menu is a subcollection under it. Orders are one top-level collection, written in a batch with one order per vendor, and every page reads live with onSnapshot so a change in the console shows up without a refresh.
 - Week 7 : I added a role field to users/{uid} and a RoleRoute, so students, vendors and admins see different pages. A student can apply as a vendor and the admin approves it, the vendor gets a dashboard with live orders and a menu manager, and every rule for users, vendors, menu and orders is in firestore.rules.
+- Week 8 : I made the app faster and proved it works. The dashboard, admin and seed pages are lazy (React.lazy + Suspense), MenuItemCard is wrapped in memo with useCallback in the cart, and the category filter is a pure function in src/features.js used through useMemo. I added 11 tests in ViTest and React Testing Library (all pass), deployed to Firebase Hosting at https://campuseats-2418711.web.app with the SPA rewrite, and saved the M2 screenshots and answers in docs/m2 and REFLECTION.md.
 
 ## Weekly Task
 
@@ -73,3 +76,10 @@ Week 7 :
 - B5. Security rules [/]
 - B6. Your personal feature: Week 7 step [/]
 - B7. AI log, commit, push and tag [/]
+
+Week 8 :
+- B1. Performance: memo, useCallback, useMemo and lazy loading [/]
+- B2. Tests with Vitest and React Testing Library [/]
+- B3. Deploy to Firebase Hosting [/]
+- B4. Your personal feature: Week 8 step (filterByCategory pure function + useMemo) [/]
+- B5. AI log, commit, push and tag [/]

@@ -59,3 +59,12 @@
 ### What I rejected:- I did not keep roles in localStorage and I did not hide pages with CSS only. The protection stays in firestore.rules.
 ### Why:- Because hiding a button is not security. The Rules Playground shows a student update is denied even when it is called from the browser console.
 ### One thing the AI got wrong and how I fixed it:- It made the category field optional, so an item could be saved without one. I made category required in the dashboard form because my feature filters the menu by category.
+
+## Week 8-
+### Tool(s):- DeepSeek V4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to guide me through Lab 8 (memo, useCallback, useMemo, lazy loading, Vitest and React Testing Library, Firebase Hosting) and to check the Firebase console screenshots with me; I ran the tests and the deploy myself.
+### What I kept:- The lab sheet structure: lazy pages for DashboardPage, AdminPage and SeedPage with Suspense in Layout, memo(MenuItemCard), useCallback for the cart functions, useMemo for the cart value and the filtered menu, validateCheckout in src/validation.js, filterByCategory in src/features.js, the four test files (11 tests), firebase.json with the rewrite and the firestore rules line.
+### What I changed:- I used my own card text (Kek Tapak Kuda Matcha, RM 28.00) in the MenuItemCard test instead of the lab's Nasi Lemak example, and I kept my Week 6 Firestore query for the category filter while adding the same filter as a pure function for the test. The screenshots in docs/m2 are taken from my main repo project campuseats-2418711, not from the Week 5 starter I practised on.
+### What I rejected:- I did not change firestore.rules in Week 8 and I did not touch the protected routes.
+### Why:- Because the Week 8 step does not need a rule change, and the Rules Playground screenshots I took still match the rules at the tag.
+### One thing the AI got wrong and how I fixed it:- When I created the users document for my vendor account, the document ID the AI read for me from a screenshot had the wrong characters (prGZrBUqoH9yRLffmOsSE0dOR2 instead of the real uid), so my vendor account still had no profile and /dashboard said the page is for vendor accounts. I deleted that document and set role: "vendor" on the user document the app created for the real uid.

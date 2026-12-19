@@ -296,3 +296,12 @@ a.card:hover { border-color: var(--green-light); }
 /* B4: menu photos come from a URL stored in Firestore, not an upload */
 img.thumb { object-fit: cover; border-radius: var(--radius); }
 
+/* Install */
+.install-btn { font-weight: 700; text-decoration: underline; }
+
+/* Lab 9 B1: the header wraps on a 390 px phone screen */
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+  .nav { flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; }
+  .container { padding: 1rem; }
+}

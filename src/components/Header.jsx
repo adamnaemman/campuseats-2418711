@@ -2,12 +2,14 @@ import { NavLink } from 'react-router'
 import { useCart } from "../hooks/useCart.js"
 import { useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
+import { useInstallPrompt } from '../hooks/useInstallPrompt.js'
 
 function Header() {
 
 const { user, role, logout } = useAuth()
 const navigate = useNavigate()
 const { count } = useCart()
+const { canInstall, install } = useInstallPrompt()
 
 async function handleLogout() {
     // Navigate away first: /cart and /orders are protected, so once the user
@@ -21,6 +23,11 @@ async function handleLogout() {
         <header className="header">
         <h1 className="logo">CampusEats</h1>
         <nav className="nav">
+            {canInstall && (
+                <button type="button" className="link install-btn" onClick={install}>
+                    Install app
+                </button>
+            )}
             <NavLink to="/" end>Vendors</NavLink>
             <NavLink to="/orders">My Orders</NavLink>
             <NavLink to="/cart">Cart <span className="badge">{count}</span></NavLink>

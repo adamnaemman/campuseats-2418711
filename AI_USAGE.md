@@ -68,3 +68,12 @@
 ### What I rejected:- I did not change firestore.rules in Week 8 and I did not touch the protected routes.
 ### Why:- Because the Week 8 step does not need a rule change, and the Rules Playground screenshots I took still match the rules at the tag.
 ### One thing the AI got wrong and how I fixed it:- When I created the users document for my vendor account, the document ID the AI read for me from a screenshot had the wrong characters (prGZrBUqoH9yRLffmOsSE0dOR2 instead of the real uid), so my vendor account still had no profile and /dashboard said the page is for vendor accounts. I deleted that document and set role: "vendor" on the user document the app created for the real uid.
+
+## Week 9-
+### Tool(s):- DeepSeek V4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to guide me through Lab 9 one step at a time (app shell, web app manifest, service worker, install button) and I pasted and saved every file myself; it checked each file after I saved it.
+### What I kept:- The lab's structure: the four icons in public/icons, public/manifest.webmanifest (maskable icon + shortcuts), the hand-written public/sw.js (SHELL with the icons, install caches the hashed /assets/ read from index.html, activate deletes old caches, fetch skips /__/ and is network first for pages, cache first for the rest), src/registerSW.js (production build only), useInstallPrompt hook and the Install app button, the 600 px header media query, and the Cache-Control no-cache header for /sw.js in firebase.json.
+### What I changed:- The manifest shortcut for my feature points to my own vendor page, /vendor/2418711-my-restaurant?cat=Kek%20Tapak%20Kuda, because my category filter lives on VendorPage and reads cat from useSearchParams; the lab's /?cat=Rice is the reference app. I used the CampusEats_Icons.zip icons instead of drawing my own.
+### What I rejected:- I did not add the optional offline.html stretch task and I did not add manifest screenshots or 96x96 shortcut icons (Chrome shows only warnings about those).
+### Why:- Because the lab only asks for the app shell offline in Week 9; offline data is Week 11.
+### One thing the AI got wrong and how I fixed it:- It told me the vendor list would be empty after I stopped npm run preview. It still showed because only the preview server was off and the internet (Firestore) was still on; it checked that port 4173 was closed and explained. The shell offline still worked, which is what the lab asks

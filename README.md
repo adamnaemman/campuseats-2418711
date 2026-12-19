@@ -14,6 +14,7 @@
 - Week 6 : I moved the data into Cloud Firestore. Each vendor is a document in vendors, and the menu is a subcollection under it. Orders are one top-level collection, written in a batch with one order per vendor, and every page reads live with onSnapshot so a change in the console shows up without a refresh.
 - Week 7 : I added a role field to users/{uid} and a RoleRoute, so students, vendors and admins see different pages. A student can apply as a vendor and the admin approves it, the vendor gets a dashboard with live orders and a menu manager, and every rule for users, vendors, menu and orders is in firestore.rules.
 - Week 8 : I made the app faster and proved it works. The dashboard, admin and seed pages are lazy (React.lazy + Suspense), MenuItemCard is wrapped in memo with useCallback in the cart, and the category filter is a pure function in src/features.js used through useMemo. I added 11 tests in ViTest and React Testing Library (all pass), deployed to Firebase Hosting at https://campuseats-2418711.web.app with the SPA rewrite, and saved the M2 screenshots and answers in docs/m2 and REFLECTION.md.
+- Week 9 : I made CampusEats an installable PWA. I added the icons and manifest (maskable icon + shortcuts "Orders" and "Kek Tapak Kuda"), linked them from index.html with an Apple touch icon, and wrote service worker public/sw.js myself: install caches the app shell and the hashed assets, activate deletes old caches, fetch is network first for pages and cache first for assets and skips /__/. It is registered only in the production build, there is an Install app button in the header, /sw.js is served no-cache, and the app opens offline after one visit.
 
 ## Weekly Task
 
@@ -83,3 +84,11 @@ Week 8 :
 - B3. Deploy to Firebase Hosting [/]
 - B4. Your personal feature: Week 8 step (filterByCategory pure function + useMemo) [/]
 - B5. AI log, commit, push and tag [/]
+
+Week 9 :
+- B1. Icons, manifest and phone layout [/]
+- B2. The service worker [/]
+- B3. Install button [/]
+- B4. Test offline and deploy [/]
+- B5. Your personal feature: Week 9 step (manifest shortcut to Kek Tapak Kuda category) [/]
+- B6. AI log, commit, push and tag [/]

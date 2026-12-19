@@ -17,6 +17,11 @@
       "name": "My orders",
       "short_name": "Orders",
       "url": "/orders"
+    },
+    {
+      "name": "Kek Tapak Kuda",
+      "short_name": "Kek Tapak Kuda",
+      "url": "/vendor/2418711-my-restaurant?cat=Kek%20Tapak%20Kuda"
     }
   ]
 }

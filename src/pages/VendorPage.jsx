@@ -7,12 +7,14 @@ import CategoryFilter from '../components/CategoryFilter.jsx'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { filterByCategory } from '../features.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function VendorPage() {
     const { id } = useParams()
     const [searchParams, setSearchParams] = useSearchParams()
     const { user } = useAuth()
     const [savedCategory, setSavedCategory] = useLocalStorage('ce-category-' + (user ? user.uid : 'guest'), 'All')
+    const online = useOnlineStatus()
     
     const selectedCategory = searchParams.get('cat') ?? (user ? savedCategory : 'All')
     const { vendor, menu, loading, error } = useVendor(id, selectedCategory)
@@ -61,6 +63,11 @@ function VendorPage() {
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
             />
+            {!online && selectedCategory !== 'All' && (
+                <p className="cache-note">
+                    Showing your saved menu for {selectedCategory} while offline.
+                </p>
+            )}
             <MenuList items={filtered}/>
         </section>
     )

@@ -305,3 +305,17 @@ img.thumb { object-fit: cover; border-radius: var(--radius); }
   .nav { flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; }
   .container { padding: 1rem; }
 }
+
+/* Lab 10 B4: update prompt, bottom right */
+.reload-prompt {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  background: #fff; border: 1px solid #c5cbd3; border-radius: var(--radius);
+  padding: 0.75rem 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  max-width: calc(100vw - 2rem);
+}
+
+/* Lab 10 B5 (digit 1): category icons */
+.category-btn { display: inline-flex; align-items: center; gap: 0.35rem; }
+.category-icon { width: 18px; height: 18px; flex: none; }
+.category-btn.active .category-icon { filter: brightness(0) invert(1); }

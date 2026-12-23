@@ -77,3 +77,12 @@
 ### What I rejected:- I did not add the optional offline.html stretch task and I did not add manifest screenshots or 96x96 shortcut icons (Chrome shows only warnings about those).
 ### Why:- Because the lab only asks for the app shell offline in Week 9; offline data is Week 11.
 ### One thing the AI got wrong and how I fixed it:- It told me the vendor list would be empty after I stopped npm run preview. It still showed because only the preview server was off and the internet (Firestore) was still on; it checked that port 4173 was closed and explained. The shell offline still worked, which is what the lab asks
+
+### Week 10-
+### Tool(s):- DeepSeek V4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to guide me through Lab 10 step by step (vite-plugin-pwa, navigation fallback, runtime caching, the update prompt, the README Offline behaviour table and my Week 10 feature) and it checked every file after I saved it.
+### What I kept:- The lab structure: vite.config.js with VitePWA (registerType prompt, manifest as JavaScript with the maskable icon and my Kek Tapak Kuda shortcut, globPatterns with webmanifest, navigateFallback and the denylist), the menu-images CacheFirst rule with expiration and cacheableResponse 0/200, ReloadPrompt with useRegisterSW (offlineReady, needRefresh, updateServiceWorker(true)), the .reload-prompt CSS, and the Offline behaviour table in README.
+### What I changed:- I kept my Week 9 manifest content (maskable icon and my /vendor/2418711-my-restaurant?cat=Kek%20Tapak%20Kuda shortcut) inside the plugin config instead of the lab's single Orders shortcut. For my feature I drew four SVG category icons in public/category-icons and mapped them in CategoryFilter, with the active icon turned white by a CSS filter.
+### What I rejected:- I did not add the optional Google Fonts runtime rules because my app uses no Google Fonts, and I did not use autoUpdate.
+### Why:- Because the lab wants the user to agree first: a new deploy asks with Reload / Close instead of reloading the page while someone is filling the checkout form.
+### One thing the AI got wrong and how I fixed it:- It told me the build would print "precache 18 entries", but the plugin printed 22. I opened dist/sw.js and counted: there are 18 unique URLs because the three manifest icons and manifest.webmanifest appear twice (my globPatterns matches them and the plugin also adds the manifest icons). Cache storage showed the right unique count, so I kept the lab's globPatterns and left the duplicates

@@ -15,6 +15,7 @@
 - Week 7 : I added a role field to users/{uid} and a RoleRoute, so students, vendors and admins see different pages. A student can apply as a vendor and the admin approves it, the vendor gets a dashboard with live orders and a menu manager, and every rule for users, vendors, menu and orders is in firestore.rules.
 - Week 8 : I made the app faster and proved it works. The dashboard, admin and seed pages are lazy (React.lazy + Suspense), MenuItemCard is wrapped in memo with useCallback in the cart, and the category filter is a pure function in src/features.js used through useMemo. I added 11 tests in ViTest and React Testing Library (all pass), deployed to Firebase Hosting at https://campuseats-2418711.web.app with the SPA rewrite, and saved the M2 screenshots and answers in docs/m2 and REFLECTION.md.
 - Week 9 : I made CampusEats an installable PWA. I added the icons and manifest (maskable icon + shortcuts "Orders" and "Kek Tapak Kuda"), linked them from index.html with an Apple touch icon, and wrote service worker public/sw.js myself: install caches the app shell and the hashed assets, activate deletes old caches, fetch is network first for pages and cache first for assets and skips /__/. It is registered only in the production build, there is an Install app button in the header, /sw.js is served no-cache, and the app opens offline after one visit.
+- Week 10 : I replaced my hand-written service worker with Workbox through vite-plugin-pwa. The manifest moved into vite.config.js as JavaScript (maskable icon + my Kek Tapak Kuda shortcut), the old public/sw.js, public/manifest.webmanifest and src/registerSW.js are deleted, and the plugin generates dist/sw.js from the build so the lazy pages (DashboardPage, AdminPage, SeedPage) are precached too. Page URLs open offline from index.html through navigateFallback except the Firebase auth path in the denylist, menu photos use CacheFirst in a menu-images cache for 30 days, and ReloadPrompt shows "ready to work offline" and asks before switching to a new version. I also added the Offline behaviour table, and for my feature (digit 1) SVG category icons in public/category-icons that are precached and show offline.
 
 ## Weekly Task
 
@@ -92,3 +93,21 @@ Week 9 :
 - B4. Test offline and deploy [/]
 - B5. Your personal feature: Week 9 step (manifest shortcut to Kek Tapak Kuda category) [/]
 - B6. AI log, commit, push and tag [/]
+
+Week 10 :
+- B1. Switch to vite-plugin-pwa [/]
+- B2. Navigation fallback [/]
+- B3. Runtime caching [/]
+- B4. Update prompt [/]
+- B5. Your personal feature: Week 10 step (SVG category icons, precached) [/]
+- B6. AI log, commit, push and tag [/]
+
+## Offline behaviour
+ 
+| Request | Handled by | Strategy | Why |
+|---|---|---|---|
+ App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+ Page URLs (/, /vendor/:id) | navigateFallback | index.html | Every page URL gets the cached index.html, and React Router draws the right page from it, so a deep link like /orders still opens offline |
+ /__/auth/ (Google sign-in) | Denylist | Network only | Google sign-in needs the network, so the fallback must not answer /__/ paths with index.html |
+ Menu photos (links) | menu-images | CacheFirst (30 days) | A photo rarely changes, so caching it after the first view saves mobile data; expiration stops the cache growing for ever |
+ Firestore and Auth | Not the worker | (Week 11) | Firestore has its own offline cache, which I switch on in Week 11, so the worker leaves those requests alone |

@@ -17,6 +17,8 @@
 - Week 9 : I made CampusEats an installable PWA. I added the icons and manifest (maskable icon + shortcuts "Orders" and "Kek Tapak Kuda"), linked them from index.html with an Apple touch icon, and wrote service worker public/sw.js myself: install caches the app shell and the hashed assets, activate deletes old caches, fetch is network first for pages and cache first for assets and skips /__/. It is registered only in the production build, there is an Install app button in the header, /sw.js is served no-cache, and the app opens offline after one visit.
 - Week 10 : I replaced my hand-written service worker with Workbox through vite-plugin-pwa. The manifest moved into vite.config.js as JavaScript (maskable icon + my Kek Tapak Kuda shortcut), the old public/sw.js, public/manifest.webmanifest and src/registerSW.js are deleted, and the plugin generates dist/sw.js from the build so the lazy pages (DashboardPage, AdminPage, SeedPage) are precached too. Page URLs open offline from index.html through navigateFallback except the Firebase auth path in the denylist, menu photos use CacheFirst in a menu-images cache for 30 days, and ReloadPrompt shows "ready to work offline" and asks before switching to a new version. I also added the Offline behaviour table, and for my feature (digit 1) SVG category icons in public/category-icons that are precached and show offline.
 
+- Week 11 : I made CampusEats work offline. Firestore now keeps a copy of the data in IndexedDB (persistentLocalCache with the multi-tab manager), so menus and orders load with no connection and writes made offline wait in a queue. I added useOnlineStatus (useSyncExternalStore on navigator.onLine), an OfflineBanner under the header, disabled Log in, Register and Google offline with a message, and a "Connect once to download the menus" message when the cache is empty. placeOrders returns the commit instead of awaiting it, useMyOrders passes fromCache, and each order shows "Waiting to send" while pending and "Saved copy from your last connection" when cached. A vendor adding a menu item offline gets the note "Saved on this device". I tested with DevTools Offline and saw the queued order reach the Firestore console when back online, and I added OfflineBanner.test.jsx (13 tests pass) and the Offline checklist below.
+
 ## Weekly Task
 
 Week 1 :
@@ -102,6 +104,15 @@ Week 10 :
 - B5. Your personal feature: Week 10 step (SVG category icons, precached) [/]
 - B6. AI log, commit, push and tag [/]
 
+Week 11 :
+- B1. Firestore offline persistence [/]
+- B2. Online status in the UI [/]
+- B3. Orders offline [/]
+- B4. Vendor dashboard offline [/]
+- B5. Test it [/]
+- B6. Your personal feature: Week 11 step (category filter answered from the cache offline) [/]
+- B7. AI log, commit, push and tag [/]
+
 ## Offline behaviour
  
 | Request | Handled by | Strategy | Why |
@@ -110,4 +121,13 @@ Week 10 :
  Page URLs (/, /vendor/:id) | navigateFallback | index.html | Every page URL gets the cached index.html, and React Router draws the right page from it, so a deep link like /orders still opens offline |
  /__/auth/ (Google sign-in) | Denylist | Network only | Google sign-in needs the network, so the fallback must not answer /__/ paths with index.html |
  Menu photos (links) | menu-images | CacheFirst (30 days) | A photo rarely changes, so caching it after the first view saves mobile data; expiration stops the cache growing for ever |
- Firestore and Auth | Not the worker | (Week 11) | Firestore has its own offline cache, which I switch on in Week 11, so the worker leaves those requests alone |
+ Firestore and Auth | Firestore local cache | persistentLocalCache in IndexedDB (queued writes) | Switched on in Week 11: menus and orders load offline from IndexedDB, and writes made offline wait in Firestore's queue until the app is open online again, so the worker leaves those requests alone |
+
+ ## Offline checklist
+
+- [x] Visit home and one vendor online, go offline, reload: menus show
+- [x] Place an order offline: the cart empties and "Waiting to send" shows
+- [x] Reconnect: the label disappears and the order is in the Firestore console
+- [x] Offline, Log in and Register are disabled with a message
+- [x] Vendor adds a menu item offline: it syncs when back online
+

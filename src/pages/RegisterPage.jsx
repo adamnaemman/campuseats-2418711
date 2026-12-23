@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function RegisterPage() {
+  const online = useOnlineStatus()
   const { register, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -100,7 +102,11 @@ function RegisterPage() {
           </p>
         )}
 
-        <button type="submit" className="btn" disabled={busy}>
+        {!online && (
+          <p className="field-error">You need a connection to create an account.</p>
+        )}
+
+        <button type="submit" className="btn" disabled={busy || !online}>
           {busy ? 'Creating account…' : 'Create account'}
         </button>
 
@@ -108,7 +114,7 @@ function RegisterPage() {
           type="button"
           className="btn btn-outline"
           onClick={handleGoogle}
-          disabled={busy}
+          disabled={busy || !online}
         >
           Continue with Google
         </button>

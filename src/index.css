@@ -319,3 +319,12 @@ img.thumb { object-fit: cover; border-radius: var(--radius); }
 .category-btn { display: inline-flex; align-items: center; gap: 0.35rem; }
 .category-icon { width: 18px; height: 18px; flex: none; }
 .category-btn.active .category-icon { filter: brightness(0) invert(1); }
+
+/* Lab 11 B2: offline banner under the header */
+.offline-banner { margin: 0; padding: 0.6rem 1.5rem; background: #fff7e0;
+  color: #5c4300; border-bottom: 1px solid #e0a800; font-size: 0.9rem; }
+
+/* Lab 11 B3: queued order note and cached copy note */
+.pending-note { margin: 0.4rem 0 0; padding: 0.3rem 0.6rem; border-radius: 8px;
+  background: #fff7e0; color: #5c4300; font-size: 0.85rem; font-weight: 600; }
+.cache-note { margin: 0.25rem 0 0.75rem; color: #5c4300; font-size: 0.85rem; }

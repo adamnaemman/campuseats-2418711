@@ -5,7 +5,7 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-    const { orders, loading, error } = useMyOrders()
+    const { orders, loading, error, fromCache } = useMyOrders()
 
     if (loading) return <Loading />
     if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -23,6 +23,7 @@ function OrdersPage() {
     return (
         <section>
             <h2 className="section-title">Your orders</h2>
+            {fromCache && <p className="cache-note">Saved copy from your last connection.</p>}
             <ul className="order-list">
                 {orders.map((order) => (
                     <li key={order.id} className="card">
@@ -31,7 +32,11 @@ function OrdersPage() {
                         <p className="muted">Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
                         <p className="price">RM {order.total.toFixed(2)}</p>
                         <OrderStatus status={order.status} />
-                        {order.status === 'Received' && <OrderActions order={order} />}
+                        {order.pending && (
+                            <p className="pending-note">
+                                Waiting to send: it will go automatically when you are online.
+                            </p>
+                        )}
                     </li>
                 ))}
             </ul>

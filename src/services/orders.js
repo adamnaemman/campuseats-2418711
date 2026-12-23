@@ -1,10 +1,12 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
-export async function placeOrders(user, cart, details) {
+// Lab 11 B3: placeOrders is not async any more. Offline, the commit only
+// resolves after the phone reconnects, so the page decides whether to wait.
+export function placeOrders(user, cart, details) {
     const byVendor = new Map()
     for (const line of cart) {
-        const lines = byVendor.get(line.item.vendorId) ?? [] 
+        const lines = byVendor.get(line.item.vendorId) ?? []
         byVendor.set(line.item.vendorId, [...lines, line])
     }
     const batch = writeBatch(db)
@@ -14,11 +16,11 @@ export async function placeOrders(user, cart, details) {
             studentUid: user.uid,
             studentName: details.name,
             mahallah: details.mahallah,
-            pickupTime: details.pickupTime, 
+            pickupTime: details.pickupTime,
             vendorId,
             vendorName: lines[0].item.vendorName,
             vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
-            items: lines.map(({ item, qty }) =>  ({
+            items: lines.map(({ item, qty }) => ({
                 itemId: item.id, name: item.name, price: item.price, qty
             })),
             total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
@@ -26,19 +28,27 @@ export async function placeOrders(user, cart, details) {
             createdAt: serverTimestamp(),
         })
     }
-    await batch.commit()
+    return batch.commit()
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
-    // TODO 3: const q = query(collection(db, 'orders'), where(...))  only this student's orders
-    // Hint: the field is 'studentUid' and it must equal uid. 
-
     const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
-    return onSnapshot(q, (snapshot) => {
-        const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
-        orders.sort((a, b) => (b.createdAt?.toMillis?.()?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
-        onData(orders)
-    }, onError)
+    // Listen to metadata too: pending tells the page the order is still queued
+    // on this phone, fromCache tells it this copy is from the last visit.
+    return onSnapshot(
+        q,
+        { includeMetadataChanges: true },
+        (snapshot) => {
+            const orders = snapshot.docs.map((d) => ({
+                id: d.id,
+                ...d.data(),
+                pending: d.metadata.hasPendingWrites, // TODO 3: is this still queued?
+            }))
+            orders.sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
+            onData(orders, snapshot.metadata.fromCache)
+        },
+        onError,
+    )
 }
 
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
@@ -55,6 +65,5 @@ export function changePickupTime(orderId, pickupTime) {
 }
 
 export function cancelOrder(orderId) {
-  // TODO 5: return deleteDoc(...) untuk dokumen orders/{orderId}
   return deleteDoc(doc(db, 'orders', orderId))
 }
